@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "command": ".venv/bin/python -m uvicorn app.main:app --reload --host 0.0.0.0",
+      "windows": { "command": ".venv\\Scripts\\python -m uvicorn app.main:app --reload --host 0.0.0.0" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "App",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/mobile" },
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    { "label": "Run all", "dependsOn": ["Backend", "App"], "problemMatcher": [] }
+  ]
+}

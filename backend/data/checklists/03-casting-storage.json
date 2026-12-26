@@ -1,0 +1,246 @@
+{
+ "id": "casting-storage",
+ "order": 3,
+ "name": "Panel Casting and Storage",
+ "title": "CHECK-LIST FOR PANEL CASTING AND STORAGE",
+ "form_code": "MI/QF/113 R02 03.09.12",
+ "frequency": "Weekly.",
+ "info_fields": [
+  "project",
+  "client",
+  "date"
+ ],
+ "sections": [
+  {
+   "no": "I",
+   "title": "DE-MOULDING OF PANELS",
+   "questions": [
+    {
+     "no": "1",
+     "group": "",
+     "text": "Has the panel been lifted from the base before 16 hours? (if Yes mention hours)",
+     "id": "casting-storage-1-1",
+     "problem_answer": "YES",
+     "detail": {
+      "on": "YES",
+      "label": "Mention hours"
+     }
+    },
+    {
+     "no": "2",
+     "group": "",
+     "text": "Is panel type and date of casting inscribed/painted on panel ?",
+     "id": "casting-storage-1-2",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "3",
+     "group": "",
+     "text": "Is honeycombing of concrete observed?",
+     "id": "casting-storage-1-3",
+     "problem_answer": "YES"
+    },
+    {
+     "no": "4",
+     "group": "",
+     "text": "Are the corners and edges of panels damaged?",
+     "id": "casting-storage-1-4",
+     "problem_answer": "YES"
+    },
+    {
+     "no": "5",
+     "group": "",
+     "text": "Have the broken edges, corners repaired?",
+     "id": "casting-storage-1-5",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "6",
+     "group": "",
+     "text": "Are the Connectors and I bolts placed in correct position?",
+     "id": "casting-storage-1-6",
+     "problem_answer": "NO"
+    }
+   ]
+  },
+  {
+   "no": "II",
+   "title": "STORAGE & CURING",
+   "questions": [
+    {
+     "no": "1",
+     "group": "",
+     "text": "Has the area for storage of panels been properly levelled and compacted?",
+     "id": "casting-storage-2-1",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "2",
+     "group": "",
+     "text": "Have minimum four Wooden rafters/Concrete blocks been used between panels during storage? (Between ground and first panel also)",
+     "id": "casting-storage-2-2",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "3",
+     "group": "",
+     "text": "Before placement of panels in stack are all the concrete blocks placed at their correct positions?",
+     "id": "casting-storage-2-3",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "4",
+     "group": "",
+     "text": "During stacking, are all the I-bolts on the same side?",
+     "id": "casting-storage-2-4",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "5",
+     "group": "",
+     "text": "Are more than six panels stacked in one column?",
+     "id": "casting-storage-2-5",
+     "problem_answer": "YES"
+    },
+    {
+     "no": "6",
+     "group": "",
+     "text": "Is curing done by spray method? If no, mention system",
+     "id": "casting-storage-2-6",
+     "problem_answer": null,
+     "detail": {
+      "on": "NO",
+      "label": "Mention curing system"
+     }
+    },
+    {
+     "no": "7",
+     "group": "",
+     "text": "Is curing done for seven days? (If No mention days of curing)",
+     "id": "casting-storage-2-7",
+     "problem_answer": "NO",
+     "detail": {
+      "on": "NO",
+      "label": "Mention days of curing"
+     }
+    }
+   ]
+  },
+  {
+   "no": "III",
+   "title": "TRANSPORTATION OF PANELS TO SITE",
+   "questions": [
+    {
+     "no": "1",
+     "group": "",
+     "text": "Does the truck trailor used has open sides?",
+     "id": "casting-storage-3-1",
+     "problem_answer": null
+    },
+    {
+     "no": "2",
+     "group": "",
+     "text": "If no, is there a clear gap of 100mm between the truck body and panels?",
+     "id": "casting-storage-3-2",
+     "problem_answer": "NO",
+     "show_if": {
+      "id": "casting-storage-3-1",
+      "answer": "NO"
+     }
+    },
+    {
+     "no": "3",
+     "group": "",
+     "text": "Are wooden rafters placed between truck base and 1st panel? (3 for standard, 4 for top and two for bottom panels.)",
+     "id": "casting-storage-3-3",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "4",
+     "group": "",
+     "text": "Are more than four panels stacked above each other during transportation?",
+     "id": "casting-storage-3-4",
+     "problem_answer": "YES"
+    },
+    {
+     "no": "5",
+     "group": "",
+     "text": "Has any panel damaged during loading? (Record the type, number and cause for damage in a separate register)",
+     "id": "casting-storage-3-5",
+     "problem_answer": "YES"
+    }
+   ]
+  },
+  {
+   "no": "IV",
+   "title": "STORAGE OF PARAWEBTM & GEOTEXTILES",
+   "questions": [
+    {
+     "no": "1",
+     "group": "",
+     "text": "Is covered protection provided for prevention of U-V exposure?",
+     "id": "casting-storage-4-1",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "2",
+     "group": "",
+     "text": "Is the location secured to prevent any theft/damage/misuse?",
+     "id": "casting-storage-4-2",
+     "problem_answer": "NO"
+    }
+   ]
+  },
+  {
+   "no": "V",
+   "title": "STORAGE OF PANELS AT SITE",
+   "questions": [
+    {
+     "no": "1",
+     "group": "",
+     "text": "Has the area for storage of panels been properly levelled and compacted?",
+     "id": "casting-storage-5-1",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "2",
+     "group": "",
+     "text": "Has the unloading and stacking of panels been properly carried out?",
+     "id": "casting-storage-5-2",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "3",
+     "group": "",
+     "text": "Have minimum four Wooden rafters/Concrete blocks been used between panels during storage? (Between ground and first panel also)",
+     "id": "casting-storage-5-3",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "4",
+     "group": "",
+     "text": "During stacking, are all the I-bolts on the same side?",
+     "id": "casting-storage-5-4",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "5",
+     "group": "",
+     "text": "Are more than six panels stacked in one column?",
+     "id": "casting-storage-5-5",
+     "problem_answer": "YES"
+    },
+    {
+     "no": "6",
+     "group": "",
+     "text": "Has any panel damaged during unloading and stacking? (Record the type, number and cause for damage in a separate register)",
+     "id": "casting-storage-5-6",
+     "problem_answer": "YES"
+    }
+   ]
+  }
+ ],
+ "fields": [],
+ "tables": [],
+ "notes": []
+}

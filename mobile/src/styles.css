@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #17231d; }
+header { display: flex; gap: 12px; align-items: center; padding: 12px; background: #0f5132; color: #fff; }
+header span { margin-left: auto; font-size: 13px; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+h1, h2 { color: #0f5132; font-size: 20px; }
+label { display: block; margin: 10px 0; text-transform: capitalize; }
+input, textarea, select { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 1px solid #b7c6be; border-radius: 8px; font: inherit; }
+button, a.primary, .photo { display: inline-block; padding: 10px 16px; border: 1px solid #0f5132; border-radius: 8px; background: #fff; color: #0f5132; font: inherit; text-decoration: none; }
+button.primary, a.primary, button.on { background: #0f5132; color: #fff; }
+button:disabled { opacity: .45; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; margin: 6px 0; padding: 12px; text-align: left; border: 1px solid #d3ded8; border-radius: 8px; }
+.tabs, .row, .answers { display: flex; gap: 8px; margin: 12px 0; }
+.tabs button, .row button, .answers button { flex: 1; }
+.bubble { max-width: 85%; margin: 6px 0; padding: 10px 14px; border-radius: 14px; }
+.bot { background: #eef4f1; }
+.me { margin-left: auto; width: fit-content; background: #0f5132; color: #fff; }
+.current { border: 2px solid #0f5132; }
+.card { margin: 8px 0; padding: 12px; border: 1px solid #d3ded8; border-radius: 8px; }
+.stats { display: flex; gap: 8px; margin: 12px 0; }
+.stats div { flex: 1; padding: 10px; background: #eef4f1; border-radius: 8px; font-size: 12px; }
+.stats b { display: block; font-size: 24px; color: #0f5132; }
+progress { width: 100%; accent-color: #0f5132; }
+img { display: block; max-width: 100%; margin: 8px 0; border-radius: 8px; }
+.error { color: #b42318; white-space: pre-line; }
+.notice { background: #eef4f1; padding: 10px; border-radius: 8px; }
+.muted { color: #5c6f65; font-size: 13px; }
+.login { max-width: 380px; padding-top: 48px; }
+input[hidden] { display: none; }

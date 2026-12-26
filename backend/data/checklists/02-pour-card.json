@@ -1,0 +1,125 @@
+{
+ "id": "pour-card",
+ "order": 2,
+ "name": "Pour Card for Panel Casting",
+ "title": "POUR CARD - For Panel Casting",
+ "form_code": "MI/QF/112 R01 03.09.12",
+ "frequency": "On the day of panel casting.",
+ "info_fields": [
+  "project",
+  "client",
+  "date"
+ ],
+ "sections": [
+  {
+   "no": "",
+   "title": "Checks for moulds before casting:",
+   "questions": [
+    {
+     "no": "",
+     "text": "Is the base plate in correct level?",
+     "id": "pour-card-1-1",
+     "group": "",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "",
+     "text": "Has the mould has been cleaned and oiled properly?",
+     "id": "pour-card-1-2",
+     "group": "",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "",
+     "text": "Are the mould dimensions as per drawing?",
+     "id": "pour-card-1-3",
+     "group": "",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "",
+     "text": "Is the reinforcement as per schedule with correct spacing and binding wires intact?",
+     "id": "pour-card-1-4",
+     "group": "",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "",
+     "text": "Are the accessories position and quantity as per drawing?",
+     "id": "pour-card-1-5",
+     "group": "",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "",
+     "text": "Is the clear cover between outmost steel and earth-side of mould as per drawing?",
+     "id": "pour-card-1-6",
+     "group": "",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "",
+     "text": "Are all shutters are firmly fastened?",
+     "id": "pour-card-1-7",
+     "group": "",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "",
+     "text": "Is the stopper for cut-panels at correct position?",
+     "id": "pour-card-1-8",
+     "group": "",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "",
+     "text": "Has the concrete been properly compacted with vibrator?",
+     "id": "pour-card-1-9",
+     "group": "",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "",
+     "text": "Is the Earth-side of the panel finished with less than +/- 5mm undulation and broom finished?",
+     "id": "pour-card-1-10",
+     "group": "",
+     "problem_answer": "NO"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  "Grade of concrete",
+  "Actual quantity of concrete supplied (cum)",
+  "Slump of concrete (mm)",
+  "No. of cubes taken",
+  "Total concrete (cum)",
+  "Total steel (kg)"
+ ],
+ "tables": [
+  {
+   "id": "panels",
+   "title": "Details of panels to be cast",
+   "columns": [
+    "Panel type",
+    "No. of panels",
+    "Concrete per panel (cum)",
+    "Concrete total (cum)",
+    "Steel per panel (kg)",
+    "Steel total (kg)"
+   ]
+  },
+  {
+   "id": "cubes",
+   "title": "Cube test results",
+   "columns": [
+    "Cube No.",
+    "Weight (kg)",
+    "7-days (N/sq.mm)",
+    "28-days (N/sq.mm)",
+    "Remarks"
+   ]
+  }
+ ],
+ "notes": []
+}

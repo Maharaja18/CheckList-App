@@ -1,0 +1,6 @@
+{
+  "appId": "com.sitechecklist.app",
+  "appName": "Site Checklist",
+  "webDir": "dist",
+  "server": { "androidScheme": "http", "cleartext": true }
+}

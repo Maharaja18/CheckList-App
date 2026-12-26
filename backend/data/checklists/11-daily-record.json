@@ -1,0 +1,45 @@
+{
+ "id": "daily-record",
+ "order": 11,
+ "name": "Daily Record of ParaWeb Reinforced Soil Wall",
+ "title": "DAILY RECORD OF PARAWEB REINFORCED SOIL WALL",
+ "form_code": "MI/QF/118 R01 03.09.12",
+ "frequency": "Daily when panel erection is carried out.",
+ "info_fields": [
+  "project",
+  "client",
+  "structure",
+  "date",
+  "wall_no"
+ ],
+ "sections": [],
+ "fields": [],
+ "tables": [
+  {
+   "id": "record",
+   "title": "Daily record",
+   "columns": [
+    "Row",
+    "Position of panel",
+    "Panel type",
+    "Tilt after placing - Left (mm)",
+    "Tilt after placing - Right (mm)",
+    "Tilt after filling - Left (mm)",
+    "Tilt after filling - Right (mm)",
+    "Step at joint after placing (mm)",
+    "Step at joint after filling (mm)",
+    "Gap at joint - Vertical",
+    "Gap at joint - Horizontal",
+    "Compaction location",
+    "% compaction"
+   ]
+  }
+ ],
+ "notes": [
+  "In the column for position of panel, panels should be assigned numbers starting from the corner panel.",
+  "Tilt to be measured at the left and right side of panels (150mm away from panel).",
+  "Assign +ve or -ve for panel tilt /steps at joints. Positive sign for outside tilt /steps at joint (away).",
+  "Put the date in respective boxes as the activity is performed and data is recorded.",
+  "Record the layer no. and degree of compaction if taken for the fill placed."
+ ]
+}

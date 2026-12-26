@@ -1,0 +1,11 @@
+node_modules/
+dist/
+mobile/android/
+.venv/
+__pycache__/
+storage/
+.env
+drive_token.json
+client_secret*.json
+*.keystore
+*.jks

@@ -1,0 +1,107 @@
+{
+ "id": "backfill",
+ "order": 7,
+ "name": "Backfill Placement",
+ "title": "CHECK-LIST FOR INSTALLATION OF PANELS - BACKFILL PLACEMENT",
+ "form_code": "MI/QF/116 R02 03.09.12",
+ "frequency": "Daily, as per the sequence of activity executed at site.",
+ "info_fields": [
+  "project",
+  "client",
+  "structure",
+  "date",
+  "wall_no",
+  "chainage_from",
+  "chainage_to",
+  "layer"
+ ],
+ "sections": [
+  {
+   "no": "II",
+   "title": "BACKFILL PLACEMENT",
+   "questions": [
+    {
+     "no": "1",
+     "group": "",
+     "text": "Is the thickness of loose un-compacted soil not more than 300mm?",
+     "id": "backfill-1-1",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "2",
+     "group": "",
+     "text": "Is direct dumping of fill taking place within 1.5m of panel face?",
+     "id": "backfill-1-2",
+     "problem_answer": "YES"
+    },
+    {
+     "no": "3",
+     "group": "",
+     "text": "Is Vibro-roller used for compaction?",
+     "id": "backfill-1-3",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "4",
+     "group": "",
+     "text": "Only plate vibratory roller or baby roller is operated behind panels for width of 2m?",
+     "id": "backfill-1-4",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "5",
+     "group": "",
+     "text": "In areas where vibro-roller cannot access, has a 100kg plate vibrator/ vibro tamper been used?",
+     "id": "backfill-1-5",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "6",
+     "group": "",
+     "text": "Is Modified Proctor density and quality of backfill material checked as per QA plan?",
+     "id": "backfill-1-6",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "7",
+     "group": "",
+     "text": "Is field density check done by Sand-Replacement method?",
+     "id": "backfill-1-7",
+     "problem_answer": null
+    },
+    {
+     "no": "8",
+     "group": "",
+     "text": "If no, mention the alternate method.___________________",
+     "id": "backfill-1-8",
+     "problem_answer": null,
+     "show_if": {
+      "id": "backfill-1-7",
+      "answer": "NO"
+     },
+     "detail": {
+      "on": "ANY",
+      "label": "Mention the alternate method"
+     }
+    },
+    {
+     "no": "9",
+     "group": "",
+     "text": "Is density of compacted ground more than 97% modified Proctor density?",
+     "id": "backfill-1-9",
+     "problem_answer": "NO"
+    },
+    {
+     "no": "10",
+     "group": "",
+     "text": "Has the density of compacted ground been recorded in the monitoring format?",
+     "id": "backfill-1-10",
+     "problem_answer": "NO"
+    }
+   ]
+  }
+ ],
+ "fields": [],
+ "tables": [],
+ "notes": []
+}
