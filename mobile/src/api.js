@@ -1,6 +1,5 @@
 const DEFAULT_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
-export const getServer = () => localStorage.getItem("server") || DEFAULT_URL;
-export const setServer = (url) => localStorage.setItem("server", url.trim().replace(/\/+$/, ""));
+export const getServer = () => DEFAULT_URL;
 let token = "";
 export const setToken = (t) => (token = t);
 

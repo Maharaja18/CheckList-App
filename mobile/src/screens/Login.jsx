@@ -1,18 +1,16 @@
 import { useState } from "react";
-import { api, getServer, setServer } from "../api.js";
+import { api } from "../api.js";
 
 export default function Login({ onLogin }) {
   const [role, setRole] = useState("employee");
   const [form, setForm] = useState({ name: "", phone: "", password: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [server, setUrl] = useState(getServer);
 
   async function submit(e) {
     e.preventDefault();
     setBusy(true);
     setError("");
-    setServer(server);
     try {
       const session = await api("/auth/login", { json: form });
       const roleLabel = role === "employee" ? "staff" : "admin";
@@ -52,13 +50,6 @@ export default function Login({ onLogin }) {
             </label>
           )
         )}
-        <details className="server-settings">
-          <summary>Server settings</summary>
-          <label>
-            Server address
-            <input type="url" required value={server} onChange={(e) => setUrl(e.target.value)} />
-          </label>
-        </details>
         {error && <p className="error">{error}</p>}
         <button className="primary" disabled={busy}>{busy ? "Please wait..." : "Log in"}</button>
       </form>

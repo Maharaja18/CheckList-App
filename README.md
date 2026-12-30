@@ -60,6 +60,10 @@ Files appear in Drive under `SiteInspections/<Project>/<Wall>/<Date_Checklist_ID
 3. On GitHub open **Actions > Build APK**. Wait for the green tick.
 4. Open that run and download **site-checklist-apk**. Unzip it to get `app-debug.apk`.
 
+Before building, set the repository Actions variable `VITE_API_URL` to the backend base URL
+(for example, `https://api.example.com`). For a local Wi-Fi test, use the computer's LAN IP and
+port, such as `http://192.168.1.5:8000`. The APK uses this URL; it is no longer entered on the login screen.
+
 ## Install on an Android phone
 1. Send `app-debug.apk` to the phone (USB cable, Drive or WhatsApp document).
 2. Tap the file. When asked, allow that app to "install unknown apps".
@@ -70,9 +74,9 @@ The APK needs the backend running. For a test:
 1. Put the computer and the phone on the same Wi-Fi.
 2. Start the backend (**Run all**). Allow it through Windows Firewall (private network).
 3. On the computer run `ipconfig` and note the IPv4 address, for example `192.168.1.5`.
-4. In the app's login screen set **Server address** to `http://192.168.1.5:8000`.
+4. Set the GitHub Actions variable `VITE_API_URL` to `http://192.168.1.5:8000`, then run **Actions > Build APK** again and install that new APK.
 
-For real use, deploy the backend with HTTPS and type that address instead.
+For real use, deploy the backend with HTTPS and set `VITE_API_URL` to that HTTPS address before building the APK.
 Plain `http` sends passwords unprotected, so use it only for testing on your own Wi-Fi.
 
 This is a test (debug) APK. A newer build may refuse to install over an older one; uninstall first
@@ -131,8 +135,8 @@ If your VPS provider has its own firewall, open ports 80 and 443 there too.
 If SSH uses a port other than 22, allow that port before enabling `ufw`.
 
 ### 6. Point the app to the server
-Type `https://api.example.com` in **Server address** on the login screen. No new APK is needed.
-To make it the default, set the GitHub Actions variable `VITE_API_URL` and run **Build APK** again.
+Set the GitHub Actions variable `VITE_API_URL` to `https://api.example.com` and run **Build APK** again.
+The server address is embedded in the build and is no longer configured in the login screen.
 
 ### Google Drive on the server
 Connect Drive on your own computer (steps above), copy `drive_token.json` to

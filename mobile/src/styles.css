@@ -114,10 +114,6 @@ button.on { border-color: var(--teal); background: var(--teal); color: white; }
 .login-roles button:first-child { flex: 1; }
 .login-roles .login-admin { flex: 0 0 auto; padding: 8px 14px; font-size: 13px; }
 .login form > button.primary { width: 100%; margin-top: 10px; }
-.server-settings { margin: 12px 0; }
-.server-settings summary { width: fit-content; color: var(--mist); font-size: 12px; cursor: pointer; }
-.server-settings label { margin-top: 12px; }
-
 .admin-shell { display: grid; gap: 18px; }
 .admin-heading, .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .admin-heading { align-items: flex-end; padding: 4px 2px 6px; }
