@@ -21,7 +21,7 @@ export default function App() {
     <>
       <header>
         <b>Site Checklist</b>
-        <span>{user.name} ({user.role})</span>
+        <span>{user.name} ({user.role === "admin" ? "Admin" : "Staff"})</span>
         <button onClick={logout}>Log out</button>
       </header>
       <main>{user.role === "admin" ? <Admin /> : <Employee user={user} />}</main>

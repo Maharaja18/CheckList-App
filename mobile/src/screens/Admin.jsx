@@ -7,7 +7,7 @@ export default function Admin() {
     <>
       <div className="tabs">
         <button className={tab === "inspections" ? "on" : ""} onClick={() => setTab("inspections")}>Inspections</button>
-        <button className={tab === "users" ? "on" : ""} onClick={() => setTab("users")}>Employees</button>
+        <button className={tab === "users" ? "on" : ""} onClick={() => setTab("users")}>Staff</button>
       </div>
       {tab === "users" ? <Users /> : <Inspections />}
     </>
@@ -119,7 +119,7 @@ function Users() {
             <input required value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
           </label>
         ))}
-        <button className="primary">Add employee</button>
+        <button className="primary">Add staff member</button>
       </form>
       {error && <p className="error">{error}</p>}
       {list.map((u) => (

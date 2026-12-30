@@ -1,0 +1,158 @@
+# Site Inspection Checklist App
+
+## Install first
+- Python 3.11 or newer
+- Node.js 20 or newer
+- VS Code
+- Android Studio (only to build the APK)
+
+## Run in VS Code (Windows)
+Open the `checklist-app` folder in VS Code, then open a terminal.
+
+Backend, one time:
+
+    cd backend
+    python -m venv .venv
+    .venv\Scripts\python -m pip install -r requirements.txt
+    copy .env.example .env
+    .venv\Scripts\python -c "import secrets;print(secrets.token_urlsafe(48))"
+
+Put the printed text after `JWT_SECRET=` in `backend/.env`, then:
+
+    .venv\Scripts\python -m app.create_admin
+
+App, one time (new terminal):
+
+    cd mobile
+    npm install
+    copy .env.example .env
+
+Every time: menu **Terminal > Run Task > Run all**. Open http://localhost:5173.
+Log in as admin, add a staff member, log out, then log in with the staff account.
+
+On Mac or Linux use `.venv/bin/python` and `cp`.
+
+Tests: `cd backend` then `.venv\Scripts\python -m pytest`
+
+## Save to Google Drive
+1. In Google Cloud Console create a project and enable the Google Drive API.
+2. Configure the OAuth consent screen and set it to **In production** (Testing tokens expire in 7 days).
+3. Create an OAuth client of type **Desktop app** and download the JSON file into `backend/`.
+4. Run `.venv\Scripts\python -m app.connect_drive client_secret.json` and log in as the admin.
+5. Set `STORAGE=drive` in `.env` and restart the backend.
+
+Files appear in Drive under `SiteInspections/<Project>/<Wall>/<Date_Checklist_ID>/`.
+
+## Get the APK without Android Studio (GitHub builds it)
+1. Create a **private** repository on github.com.
+2. Upload the contents of this folder, including the hidden `.github` folder. With Git:
+
+       git init
+       git add .
+       git commit -m "Checklist app"
+       git branch -M main
+       git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
+       git push -u origin main
+
+3. On GitHub open **Actions > Build APK**. Wait for the green tick.
+4. Open that run and download **site-checklist-apk**. Unzip it to get `app-debug.apk`.
+
+## Install on an Android phone
+1. Send `app-debug.apk` to the phone (USB cable, Drive or WhatsApp document).
+2. Tap the file. When asked, allow that app to "install unknown apps".
+3. Tap **Install**.
+
+## Connect the phone to the server
+The APK needs the backend running. For a test:
+1. Put the computer and the phone on the same Wi-Fi.
+2. Start the backend (**Run all**). Allow it through Windows Firewall (private network).
+3. On the computer run `ipconfig` and note the IPv4 address, for example `192.168.1.5`.
+4. In the app's login screen set **Server address** to `http://192.168.1.5:8000`.
+
+For real use, deploy the backend with HTTPS and type that address instead.
+Plain `http` sends passwords unprotected, so use it only for testing on your own Wi-Fi.
+
+This is a test (debug) APK. A newer build may refuse to install over an older one; uninstall first
+(submit unsent inspections before that). For daily use, make a signed release APK and keep the key safe.
+
+## Deploy the backend on an Ubuntu VPS (22.04 or 24.04)
+You need: the VPS IP address, SSH access, and a domain or subdomain whose **A record** points to that IP
+(a free DuckDNS subdomain also works). Replace `api.example.com` below with your name.
+
+### 1. Install the software
+    ssh root@YOUR-VPS-IP
+    apt update && apt install -y python3-venv python3-pip git caddy ufw
+
+### 2. Get the code
+    adduser --system --group --home /opt/checklist checklist
+    git clone https://github.com/Maharaja18/CheckList-App.git /opt/checklist/app
+    cd /opt/checklist/app/backend
+    python3 -m venv .venv
+    .venv/bin/pip install -r requirements.txt
+
+If the repository is private, first create a key with `ssh-keygen -t ed25519`, add the `.pub` file in
+GitHub under **Settings > Deploy keys** (read only), and clone with `git@github.com:Maharaja18/CheckList-App.git`.
+
+### 3. Settings and first admin
+    cp .env.example .env
+    sed -i "s|^JWT_SECRET=.*|JWT_SECRET=$(python3 -c 'import secrets;print(secrets.token_urlsafe(48))')|" .env
+    .venv/bin/python -m app.create_admin
+    chown -R checklist:checklist /opt/checklist
+    chmod 600 .env
+
+### 4. Keep the backend running
+    cat > /etc/systemd/system/checklist.service <<'UNIT'
+    [Unit]
+    Description=Checklist API
+    After=network.target
+
+    [Service]
+    User=checklist
+    WorkingDirectory=/opt/checklist/app/backend
+    ExecStart=/opt/checklist/app/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+    Restart=always
+
+    [Install]
+    WantedBy=multi-user.target
+    UNIT
+    systemctl daemon-reload && systemctl enable --now checklist
+    curl http://127.0.0.1:8000/
+
+### 5. HTTPS
+    printf 'api.example.com {\n    reverse_proxy 127.0.0.1:8000\n}\n' > /etc/caddy/Caddyfile
+    systemctl restart caddy
+    ufw allow OpenSSH && ufw allow 80 && ufw allow 443 && ufw --force enable
+
+Open `https://api.example.com/` in a browser. It must show `{"status":"ok"}`.
+If your VPS provider has its own firewall, open ports 80 and 443 there too.
+If SSH uses a port other than 22, allow that port before enabling `ufw`.
+
+### 6. Point the app to the server
+Type `https://api.example.com` in **Server address** on the login screen. No new APK is needed.
+To make it the default, set the GitHub Actions variable `VITE_API_URL` and run **Build APK** again.
+
+### Google Drive on the server
+Connect Drive on your own computer (steps above), copy `drive_token.json` to
+`/opt/checklist/app/backend/`, set `STORAGE=drive` in `.env`, then run:
+
+    chown checklist:checklist drive_token.json && chmod 600 drive_token.json
+    systemctl restart checklist
+
+### Update and back up
+    cd /opt/checklist/app && git -c safe.directory=/opt/checklist/app pull
+    backend/.venv/bin/pip install -r backend/requirements.txt
+    systemctl restart checklist
+
+Copy `backend/storage/` and `backend/.env` off the server regularly. The database and local files are in `storage/`.
+
+## Before real use
+- An engineer must check `QUESTION_REVIEW.csv`: the wording, and which answer counts as a problem.
+  Corrections go in `backend/data/checklists/*.json`.
+- Wording follows the printed pages of `6. Checklist R3.doc`.
+
+## Not built yet
+- Gmail login button in the app (the server side `/auth/google` is ready)
+- PDF download inside the APK (works in a desktop browser; the file is also in storage or Drive)
+- Microsoft SharePoint storage
+- Voice and free-text AI answers
+- Pending-inspection count and charts on the dashboard

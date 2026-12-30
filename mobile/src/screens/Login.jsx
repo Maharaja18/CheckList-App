@@ -15,7 +15,8 @@ export default function Login({ onLogin }) {
     setServer(server);
     try {
       const session = await api("/auth/login", { json: form });
-      if (session.role !== role) throw new Error(`This account is not an ${role} account`);
+      const roleLabel = role === "employee" ? "staff" : "admin";
+      if (session.role !== role) throw new Error(`This account is not a ${roleLabel} account`);
       onLogin(session);
     } catch (err) {
       setError(err.message);
@@ -32,7 +33,7 @@ export default function Login({ onLogin }) {
           aria-pressed={role === "employee"}
           onClick={() => setRole("employee")}
         >
-          Employee
+          Staff
         </button>
         <button
           className={`login-admin ${role === "admin" ? "on" : ""}`}
