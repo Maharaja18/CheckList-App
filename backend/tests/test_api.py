@@ -48,6 +48,7 @@ def test_full_flow():
     assert client.post("/admin/users", json=new, headers=admin).status_code == 200
     ravi = token("Ravi", "9000000002")
     assert client.get("/admin/inspections", headers=ravi).status_code == 403
+    assert client.get("/admin/inspections/export.xlsx", headers=ravi).status_code == 403
 
     picture = io.BytesIO()
     Image.new("RGB", (400, 300), "gray").save(picture, "JPEG")
@@ -66,6 +67,19 @@ def test_full_flow():
         pdf = client.get(f"/admin/inspections/{body['id']}/files/report.pdf", headers=admin)
         assert pdf.content.startswith(b"%PDF")
     assert len(client.get("/admin/inspections", headers=admin).json()) == len(CHECKLISTS)
+    exported = client.get("/admin/inspections/export.xlsx", headers=admin)
+    assert exported.status_code == 200
+    assert "spreadsheetml" in exported.headers["content-type"]
+    from openpyxl import load_workbook
+
+    workbook = load_workbook(io.BytesIO(exported.content), read_only=True)
+    assert workbook.sheetnames == ["Inspections", "Checklist answers", "Additional data"]
+    assert workbook["Inspections"].max_row == len(CHECKLISTS) + 1
+    selected_id = client.get("/admin/inspections", headers=admin).json()[0]["id"]
+    selected = client.get(f"/admin/inspections/export.xlsx?ids={selected_id}", headers=admin)
+    selected_workbook = load_workbook(io.BytesIO(selected.content), read_only=True)
+    assert selected_workbook["Inspections"].max_row == 2
+    assert selected_workbook["Inspections"]["A2"].value == selected_id
 
 
 def test_nothing_is_auto_answered_and_problems_need_remarks():

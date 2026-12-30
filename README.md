@@ -34,6 +34,9 @@ On Mac or Linux use `.venv/bin/python` and `cp`.
 
 Tests: `cd backend` then `.venv\Scripts\python -m pytest`
 
+## Admin dashboard
+Admins can review submission trends, search and filter inspections, inspect checklist answers and photos, and download the PDF report. **Export filtered to Excel** downloads the currently visible inspections, including summary details, checklist answers, and additional form/table data in separate workbook sheets.
+
 ## Save to Google Drive
 1. In Google Cloud Console create a project and enable the Google Drive API.
 2. Configure the OAuth consent screen and set it to **In production** (Testing tokens expire in 7 days).
