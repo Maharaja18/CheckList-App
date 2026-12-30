@@ -26,12 +26,21 @@ export default function Login({ onLogin }) {
   return (
     <main className="login">
       <h1>Site Inspection Checklist</h1>
-      <div className="tabs">
-        {["employee", "admin"].map((r) => (
-          <button key={r} className={role === r ? "on" : ""} onClick={() => setRole(r)}>
-            {r === "admin" ? "Admin" : "Employee"}
-          </button>
-        ))}
+      <div className="login-roles">
+        <button
+          className={role === "employee" ? "on" : ""}
+          aria-pressed={role === "employee"}
+          onClick={() => setRole("employee")}
+        >
+          Employee
+        </button>
+        <button
+          className={`login-admin ${role === "admin" ? "on" : ""}`}
+          aria-pressed={role === "admin"}
+          onClick={() => setRole("admin")}
+        >
+          Admin
+        </button>
       </div>
       <form onSubmit={submit}>
         {[["name", "Name", "text"], ["phone", "Phone number", "tel"], ["password", "Password", "password"]].map(
@@ -42,10 +51,13 @@ export default function Login({ onLogin }) {
             </label>
           )
         )}
-        <label>
-          Server address
-          <input type="url" required value={server} onChange={(e) => setUrl(e.target.value)} />
-        </label>
+        <details className="server-settings">
+          <summary>Server settings</summary>
+          <label>
+            Server address
+            <input type="url" required value={server} onChange={(e) => setUrl(e.target.value)} />
+          </label>
+        </details>
         {error && <p className="error">{error}</p>}
         <button className="primary" disabled={busy}>{busy ? "Please wait..." : "Log in"}</button>
       </form>

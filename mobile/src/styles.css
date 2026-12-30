@@ -26,4 +26,9 @@ img { display: block; max-width: 100%; margin: 8px 0; border-radius: 8px; }
 .notice { background: #eef4f1; padding: 10px; border-radius: 8px; }
 .muted { color: #5c6f65; font-size: 13px; }
 .login { max-width: 380px; padding-top: 48px; }
+.login-roles { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+.login-roles button:first-child { flex: 1; }
+.login-roles .login-admin { flex: 0 0 auto; padding: 7px 12px; font-size: 13px; }
+.server-settings { margin: 10px 0; }
+.server-settings summary { color: #5c6f65; font-size: 13px; cursor: pointer; }
 input[hidden] { display: none; }
