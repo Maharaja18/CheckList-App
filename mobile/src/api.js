@@ -1,5 +1,5 @@
-const DEFAULT_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
-export const getServer = () => DEFAULT_URL;
+import { getServer } from "./server.js";
+
 let token = "";
 export const setToken = (t) => (token = t);
 
@@ -10,11 +10,15 @@ export async function api(path, options = {}) {
     headers["Content-Type"] = "application/json";
     options = { ...options, method: options.method || "POST", body: JSON.stringify(options.json) };
   }
+  const controller = new AbortController();
+  const timer = options.body instanceof FormData ? null : window.setTimeout(() => controller.abort(), 20000);
   let res;
   try {
-    res = await fetch(getServer() + path, { ...options, headers });
+    res = await fetch(getServer() + path, { ...options, headers, signal: controller.signal });
   } catch {
     throw new Error("No connection to the server. Check the network and try again.");
+  } finally {
+    if (timer !== null) window.clearTimeout(timer);
   }
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));

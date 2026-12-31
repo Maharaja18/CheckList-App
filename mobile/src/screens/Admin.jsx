@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api.js";
+import { saveBlob } from "../download.js";
 
 export default function Admin() {
   const [tab, setTab] = useState("inspections");
@@ -90,14 +91,7 @@ function Inspections() {
     try {
       const ids = filtered.map((item) => item.id).join(",");
       const blob = await api(`/admin/inspections/export.xlsx?ids=${encodeURIComponent(ids)}`);
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `site-inspections-${new Date().toISOString().slice(0, 10)}.xlsx`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      await saveBlob(blob, `site-inspections-${new Date().toISOString().slice(0, 10)}.xlsx`);
     } catch (e) {
       setError(e.message);
     } finally {
@@ -236,7 +230,7 @@ function Stat({ label, value, tone }) {
 function Detail({ id, onBack }) {
   const [item, setItem] = useState(null);
   const [photos, setPhotos] = useState({});
-  const [pdf, setPdf] = useState("");
+  const [pdf, setPdf] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -250,12 +244,14 @@ function Detail({ id, onBack }) {
         const files = await Promise.all(data.files
           .filter((name) => name.endsWith(".jpg") || name === "report.pdf")
           .map(async (name) => {
-            const url = URL.createObjectURL(await api(`/admin/inspections/${id}/files/${name}`));
+            const blob = await api(`/admin/inspections/${id}/files/${name}`);
+            if (name === "report.pdf") return { name, blob };
+            const url = URL.createObjectURL(blob);
             objectUrls.push(url);
             return { name, url };
           }));
         if (!active) return;
-        setPdf(files.find((file) => file.name === "report.pdf")?.url || "");
+        setPdf(files.find((file) => file.name === "report.pdf")?.blob || null);
         setPhotos(Object.fromEntries(files.filter((file) => file.name.endsWith(".jpg"))
           .map((file) => [file.name.replace(".jpg", ""), file.url])));
       } catch (e) {
@@ -280,12 +276,19 @@ function Detail({ id, onBack }) {
         <>
           <div className="detail-meta">
             {Object.entries(item.data.info).map(([key, value]) => (
-              <div className="meta-item" key={key}><span>{key.replaceAll("_", " ")}</span><b>{value || "—"}</b></div>
+              <div className="meta-item" key={key}><span>{key.replace(/_/g, " ")}</span><b>{value || "—"}</b></div>
             ))}
             <div className="meta-item"><span>Staff member</span><b>{item.employee}</b></div>
             <div className="meta-item"><span>Observations</span><b>{item.failed}</b></div>
           </div>
-          {pdf && <a className="primary download-report" href={pdf} download={`report-${id.slice(0, 8)}.pdf`}>Download PDF report</a>}
+          {pdf && (
+            <button
+              className="primary download-report"
+              onClick={() => saveBlob(pdf, `report-${id.slice(0, 8)}.pdf`).catch((e) => setError(e.message))}
+            >
+              Download PDF report
+            </button>
+          )}
           {item.data.fields && Object.keys(item.data.fields).length > 0 && (
             <div className="detail-section">
               <h3>Additional details</h3>
@@ -320,7 +323,7 @@ function Detail({ id, onBack }) {
             const columns = [...new Set(rows.flatMap((row) => Object.keys(row)))];
             return (
               <div className="detail-section" key={name}>
-                <h3>{name.replaceAll("_", " ")}</h3>
+                <h3>{name.replace(/_/g, " ")}</h3>
                 <div className="table-scroll">
                   <table><thead><tr>{columns.map((column) => <th key={column}>{column}</th>)}</tr></thead>
                     <tbody>{rows.map((row, index) => (

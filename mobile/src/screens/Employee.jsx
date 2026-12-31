@@ -119,7 +119,7 @@ export default function Employee({ user }) {
         <h2>{checklist.title}</h2>
         {checklist.info_fields.map((f) => (
           <label key={f}>
-            {f.replaceAll("_", " ")}
+            {f.replace(/_/g, " ")}
             <input
               type={f === "date" ? "date" : "text"}
               value={draft.info[f] || ""}

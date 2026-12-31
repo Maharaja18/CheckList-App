@@ -15,15 +15,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: npm ci && npm run build && npx cap add android && npx cap sync android
+      - run: npm ci && npm run build && npx cap add android && npx cap sync android && python scripts/prepare_android.py
         working-directory: mobile
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
-      - name: Allow http for testing on local Wi-Fi
-        working-directory: mobile
-        run: |
-          grep -q usesCleartextTraffic android/app/src/main/AndroidManifest.xml ||
-            sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
       - run: chmod +x gradlew && ./gradlew assembleDebug
         working-directory: mobile/android
       - uses: actions/upload-artifact@v4

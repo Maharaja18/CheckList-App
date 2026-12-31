@@ -2,5 +2,7 @@
   "appId": "com.sitechecklist.app",
   "appName": "Site Checklist",
   "webDir": "dist",
-  "server": { "androidScheme": "http", "cleartext": true }
+  "backgroundColor": "#0a0f14",
+  "server": { "androidScheme": "http", "cleartext": true },
+  "android": { "adjustMarginsForEdgeToEdge": "auto" }
 }

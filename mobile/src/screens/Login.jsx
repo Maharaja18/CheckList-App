@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import { api } from "../api.js";
+import { getServer } from "../server.js";
 
-export default function Login({ onLogin }) {
+export default function Login({ onLogin, onChangeServer }) {
   const [role, setRole] = useState("employee");
   const [form, setForm] = useState({ name: "", phone: "", password: "" });
   const [error, setError] = useState("");
@@ -53,6 +55,14 @@ export default function Login({ onLogin }) {
         {error && <p className="error">{error}</p>}
         <button className="primary" disabled={busy}>{busy ? "Please wait..." : "Log in"}</button>
       </form>
+      {Capacitor.isNativePlatform() && (
+        <p className="server-line">
+          <span>{getServer() ? "Server address set" : "Server not configured"}</span>
+          <button className="text-button" onClick={onChangeServer}>
+            Change
+          </button>
+        </p>
+      )}
     </main>
   );
 }

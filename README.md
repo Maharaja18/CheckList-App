@@ -32,6 +32,15 @@ Log in as admin, add a staff member, log out, then log in with the staff account
 
 On Mac or Linux use `.venv/bin/python` and `cp`.
 
+## Start the server on a Mac
+Unzip the project, open Terminal in its folder, and run:
+
+    bash start-server-mac.sh
+
+The first run installs backend dependencies, creates a private `.env` with a generated JWT secret,
+and prompts you to create the first admin account. It then prints the address to use in the phone app.
+Keep the Mac and phone on the same Wi-Fi and keep the Terminal window open. Press Control+C to stop.
+
 Tests: `cd backend` then `.venv\Scripts\python -m pytest`
 
 ## Admin dashboard
@@ -62,7 +71,8 @@ Files appear in Drive under `SiteInspections/<Project>/<Wall>/<Date_Checklist_ID
 
 Before building, set the repository Actions variable `VITE_API_URL` to the backend base URL
 (for example, `https://api.example.com`). For a local Wi-Fi test, use the computer's LAN IP and
-port, such as `http://192.168.1.5:8000`. The APK uses this URL; it is no longer entered on the login screen.
+port, such as `http://192.168.1.5:8000`. If the variable is blank, the APK asks for the server
+address on first launch and provides a **Change** link on the login screen.
 
 ## Install on an Android phone
 1. Send `app-debug.apk` to the phone (USB cable, Drive or WhatsApp document).
@@ -74,10 +84,12 @@ The APK needs the backend running. For a test:
 1. Put the computer and the phone on the same Wi-Fi.
 2. Start the backend (**Run all**). Allow it through Windows Firewall (private network).
 3. On the computer run `ipconfig` and note the IPv4 address, for example `192.168.1.5`.
-4. Set the GitHub Actions variable `VITE_API_URL` to `http://192.168.1.5:8000`, then run **Actions > Build APK** again and install that new APK.
+4. On first launch, enter the server address printed by the server, such as `http://192.168.1.5:8000`.
+   You can also set `VITE_API_URL` in GitHub Actions before building to preconfigure that address.
 
 For real use, deploy the backend with HTTPS and set `VITE_API_URL` to that HTTPS address before building the APK.
 Plain `http` sends passwords unprotected, so use it only for testing on your own Wi-Fi.
+On Android, PDF and Excel downloads open the system **Save to** dialog.
 
 This is a test (debug) APK. A newer build may refuse to install over an older one; uninstall first
 (submit unsent inspections before that). For daily use, make a signed release APK and keep the key safe.
@@ -136,7 +148,8 @@ If SSH uses a port other than 22, allow that port before enabling `ufw`.
 
 ### 6. Point the app to the server
 Set the GitHub Actions variable `VITE_API_URL` to `https://api.example.com` and run **Build APK** again.
-The server address is embedded in the build and is no longer configured in the login screen.
+When set, the address is embedded in the build. If unset, the APK asks for the server address on first
+launch; the **Change** link on the login screen lets you update it later without showing it in the form.
 
 ### Google Drive on the server
 Connect Drive on your own computer (steps above), copy `drive_token.json` to
@@ -159,7 +172,5 @@ Copy `backend/storage/` and `backend/.env` off the server regularly. The databas
 
 ## Not built yet
 - Gmail login button in the app (the server side `/auth/google` is ready)
-- PDF download inside the APK (works in a desktop browser; the file is also in storage or Drive)
 - Microsoft SharePoint storage
 - Voice and free-text AI answers
-- Pending-inspection count and charts on the dashboard
