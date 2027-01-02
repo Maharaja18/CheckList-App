@@ -12,12 +12,22 @@ from PIL import Image
 
 from app.auth import hash_password
 from app.checklists import CHECKLISTS
-from app.db import Session, User
+from app.db import Session, User, normalize_database_url
 from app.main import app
 from app.storage import LocalStorage
 
 LocalStorage.root = __import__("pathlib").Path(tmp) / "files"
 client = TestClient(app)
+
+
+def test_render_postgres_urls_use_psycopg_driver():
+    assert normalize_database_url("postgres://user:pass@db.example/app") == (
+        "postgresql+psycopg://user:pass@db.example/app"
+    )
+    assert normalize_database_url("postgresql://user:pass@db.example/app") == (
+        "postgresql+psycopg://user:pass@db.example/app"
+    )
+    assert normalize_database_url("sqlite:///./storage/app.db") == "sqlite:///./storage/app.db"
 
 
 def token(name, phone):

@@ -46,6 +46,22 @@ Tests: `cd backend` then `.venv\Scripts\python -m pytest`
 ## Admin dashboard
 Admins can review submission trends, search and filter inspections, inspect checklist answers and photos, and download the PDF report. **Export filtered to Excel** downloads the currently visible inspections, including summary details, checklist answers, and additional form/table data in separate workbook sheets.
 
+## Deploy the backend on Render
+1. In Render choose **New > PostgreSQL**, create a database, and keep it in the same region as the web service. Copy its **Internal Database URL**.
+   Render's free Postgres is temporary (it expires after 30 days); choose a paid database for records you need to keep.
+2. Choose **New > Web Service**, connect `Maharaja18/CheckList-App`, select branch `main`, and set the root directory to `backend`.
+3. Use build command `pip install -r requirements.txt` and start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+4. Add environment variables in the service:
+   - `JWT_SECRET`: generate a long random secret in Render.
+   - `DATABASE_URL`: the database's **Internal Database URL**. The backend converts Render's PostgreSQL URL to the installed psycopg driver.
+   - `STORAGE`: set to `drive` to save inspection files to Google Drive, or `local` only when using a paid Web Service with a persistent disk.
+5. To use Drive, authorize the account on a trusted computer with `python -m app.connect_drive client_secret.json`, then add the resulting `drive_token.json` in Render as a secret file at `/etc/secrets/drive_token.json` and set `DRIVE_TOKEN_FILE=/etc/secrets/drive_token.json`. Never commit either OAuth file.
+   If you choose `STORAGE=local`, attach a paid persistent disk mounted at `/var/data` and set `STORAGE_DIR=/var/data`.
+6. Deploy and open `https://YOUR-SERVICE.onrender.com/`; it should return `{"status":"ok"}`. On a paid Web Service, open **Shell** and run `python -m app.create_admin` once to create the cloud admin account. Render does not provide Shell for Free Web Services.
+7. Set the GitHub Actions variable `VITE_API_URL` to `https://YOUR-SERVICE.onrender.com`, run **Actions > Build APK**, and install the new APK.
+
+Render's free web service sleeps after inactivity and has ephemeral local files; its free Postgres also expires after 30 days and Free Web Services do not provide Shell access. This is suitable only for a temporary demo, not durable inspection records. For ongoing use, use a paid Web Service and paid persistent Postgres; save inspection files to Google Drive or a paid persistent disk. Every push to `main` can trigger a Render redeploy; the GitHub Actions APK workflow also builds a new APK, which you must distribute to phones when the app changes.
+
 ## Save to Google Drive
 1. In Google Cloud Console create a project and enable the Google Drive API.
 2. Configure the OAuth consent screen and set it to **In production** (Testing tokens expire in 7 days).

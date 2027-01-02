@@ -11,7 +11,7 @@ if len(JWT_SECRET) < 32:
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./storage/app.db")
 STORAGE = os.getenv("STORAGE", "local")
-STORAGE_DIR = BASE / "storage"
+STORAGE_DIR = Path(os.getenv("STORAGE_DIR", str(BASE / "storage")))
 STORAGE_DIR.mkdir(exist_ok=True)
 DRIVE_TOKEN_FILE = BASE / os.getenv("DRIVE_TOKEN_FILE", "drive_token.json")
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
